@@ -1,107 +1,199 @@
-/*
- * Some general styling
- */
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto:wght@400;700&display=swap');
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 :root {
     --item-height: 100px;
+    --primary-gold: #ffd700;
+    --dark-purple: #1a0033;
+    --bright-orange: #ff6b35;
+    --neon-pink: #ff006e;
+    --neon-blue: #00f5ff;
 }
 
 body {
-    background-color: #444;
-    margin: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+    position: relative;
 }
 
-/*
- * Style the orange box
- */
+.background-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(102, 126, 234, 0.2) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite;
+    z-index: 0;
+}
 
-.start-button {
-    display: block;
-    margin: 1em auto;
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+
+#game-container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.game-title {
+    font-family: 'Righteous', cursive;
+    font-size: 3.5em;
+    color: var(--primary-gold);
+    text-shadow: 
+        0 0 10px rgba(255, 215, 0, 0.8),
+        0 0 20px rgba(255, 107, 53, 0.6),
+        3px 3px 0 rgba(0, 0, 0, 0.3);
+    margin-bottom: 15px;
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 107, 53, 0.6), 3px 3px 0 rgba(0, 0, 0, 0.3); }
+    50% { text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 0 30px rgba(255, 107, 53, 0.8), 3px 3px 0 rgba(0, 0, 0, 0.3); }
+}
+
+.credits-display {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 12px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    border: 3px solid var(--primary-gold);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.credits-label {
+    color: #fff;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.credits-amount {
+    color: var(--primary-gold);
+    font-size: 1.5em;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
 }
 
 #container {
-    background-color: #fd9b03;
-    padding: 50px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(145deg, #ff8c42 0%, #ff6b35 100%);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        inset 0 -5px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.machine-top {
+    height: 30px;
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    border-radius: 10px 10px 0 0;
+    margin: -20px -20px 20px -20px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.machine-top::before {
+    content: "★ SLOT MACHINE ★";
     position: absolute;
     top: 50%;
     left: 50%;
-    margin-left: -320px;
-    margin-top: -220px;
+    transform: translate(-50%, -50%);
+    color: var(--primary-gold);
+    font-weight: 700;
+    font-size: 0.9em;
+    letter-spacing: 2px;
 }
 
 .window {
     position: relative;
     overflow: hidden;
     height: calc(3 * var(--item-height));
+    border-radius: 10px;
 }
 
 .window::before {
     content: "";
-    clear: both;
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 6px;
-    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
+    height: 10px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+    z-index: 10;
 }
 
 .window::after {
     content: "";
-    clear: both;
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 6px;
-    background-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.4));
+    height: 10px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.6));
+    z-index: 10;
 }
 
 .window-border {
-    padding: 5px;
-    background-image: linear-gradient(to bottom, #fcf8ad, #f8f3cd, #f9e13d);
-    box-shadow: 0 6px 4px -5px #eca654 inset;
+    padding: 8px;
+    background: linear-gradient(145deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+    box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
 }
-
-/*
- * Reels and icon styling
- */
 
 .icon {
     width: 80px;
     height: var(--item-height);
     display: block;
     position: relative;
-
-    /*animation: wiggle 0.1s linear infinite;*/
+    transition: transform 0.1s ease;
 }
 
 .outer-col {
     overflow-y: hidden;
     width: 100px;
     float: left;
-    background-color: #eee;
-    background-image: linear-gradient(#16013c, #741a5e, #430155, #16013c);
+    background: linear-gradient(180deg, #1a0033 0%, #4a0e4e 50%, #1a0033 100%);
     height: calc(var(--item-height) * 3);
+    border-radius: 5px;
 }
 
 .outer-spacer {
-    width: 8px;
+    width: 10px;
     height: 100%;
     float: left;
-    border-right: 2px solid #f7ce6c38;
-    background-image: linear-gradient(#be4d01, #893802);
+    background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 .col {
     padding: 0 10px;
-    will-change: true;
+    will-change: transform;
     transform: translateY(calc(-100% + var(--item-height) * 3));
 }
 
@@ -111,12 +203,11 @@ body {
     margin: 10px 0;
     position: relative;
     z-index: 3;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
 }
 
-/* shadow effect behind the items */
 .col .icon::after {
     content: "";
-    clear: both;
     display: block;
     position: absolute;
     top: 50%;
@@ -124,25 +215,172 @@ body {
     width: 1px;
     height: 1px;
     background-color: white;
-    box-shadow: 0 0 35px 30px rgba(12, 0, 14, 0.69);
+    box-shadow: 0 0 40px 35px rgba(12, 0, 14, 0.7);
     z-index: 2;
     border-radius: 100%;
 }
 
-/*
- * Spinning animation
- */
+.machine-bottom {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.bet-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 15px;
+    border-radius: 50px;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+}
+
+.bet-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-gold);
+    background: linear-gradient(145deg, #2d2d2d 0%, #1a1a1a 100%);
+    color: var(--primary-gold);
+    font-size: 1.5em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bet-button:hover {
+    background: linear-gradient(145deg, #3d3d3d 0%, #2a2a2a 100%);
+    transform: scale(1.1);
+}
+
+.bet-button:active {
+    transform: scale(0.95);
+}
+
+.bet-display {
+    padding: 0 15px;
+}
+
+.bet-label {
+    color: #fff;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.bet-amount {
+    color: var(--primary-gold);
+    font-size: 1.3em;
+    font-weight: 700;
+}
+
+.start-button {
+    position: relative;
+    padding: 18px 60px;
+    font-size: 1.8em;
+    font-weight: 700;
+    font-family: 'Righteous', cursive;
+    color: #fff;
+    background: linear-gradient(145deg, #ff006e 0%, #c9184a 100%);
+    border: 4px solid var(--primary-gold);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 8px 20px rgba(255, 0, 110, 0.5),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.start-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 12px 30px rgba(255, 0, 110, 0.7),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.start-button:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 
+        0 4px 10px rgba(255, 0, 110, 0.5),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.start-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.button-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+    animation: buttonShine 3s linear infinite;
+}
+
+@keyframes buttonShine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.win-display {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    min-width: 150px;
+    text-align: center;
+}
+
+.win-text {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+#win-amount {
+    color: #00ff88;
+    font-size: 1.3em;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.game-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.info-text {
+    color: #fff;
+    font-size: 1.1em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    opacity: 0.9;
+}
 
 #container.spinning .outer-col:nth-of-type(2) .col {
     animation-delay: 0.01s;
 }
 
-#container.spinning .outer-col:nth-of-type(3) .col {
+#container.spinning .outer-col:nth-of-type(4) .col {
     animation-delay: 0.02s;
 }
 
-#container.spinning .outer-col:nth-of-type(4) .col {
+#container.spinning .outer-col:nth-of-type(6) .col {
     animation-delay: 0.03s;
+}
+
+#container.spinning .outer-col:nth-of-type(8) .col {
+    animation-delay: 0.04s;
+}
+
+#container.spinning .outer-col:nth-of-type(10) .col {
+    animation-delay: 0.05s;
 }
 
 #container.spinning .col {
@@ -157,14 +395,22 @@ body {
     }
 }
 
-/*@keyframes wiggle {
-    0% {
-        transform: rotate(7deg);
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2.5em;
     }
-    50% {
-        transform: rotate(-7deg);
+    
+    #container {
+        padding: 20px;
     }
-    100% {
-        transform: rotate(7deg);
+    
+    .machine-bottom {
+        flex-direction: column;
+        gap: 15px;
     }
-}*/
+    
+    .start-button {
+        padding: 15px 50px;
+        font-size: 1.5em;
+    }
+}

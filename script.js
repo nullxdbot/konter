@@ -2,25 +2,18 @@ const ICONS = [
     'apple', 'apricot', 'banana', 'big_win', 'cherry', 'grapes', 'lemon', 'lucky_seven', 'orange', 'pear', 'strawberry', 'watermelon',
 ];
 
-/**
- * @type {number} The minimum spin time in seconds
- */
 const BASE_SPINNING_DURATION = 2.7;
-
-/**
- * @type {number} The additional duration to the base duration for each row (in seconds).
- * It makes the typical effect that the first reel ends, then the second, and so on...
- */
 const COLUMN_SPINNING_DURATION = 0.3;
 
-
-var cols;
-
+let cols;
+let credits = 1000;
+let currentBet = 10;
+let isSpinning = false;
 
 window.addEventListener('DOMContentLoaded', function(event) {
     cols = document.querySelectorAll('.col');
-
     setInitialItems();
+    updateDisplay();
 });
 
 function setInitialItems() {
@@ -28,7 +21,7 @@ function setInitialItems() {
 
     for (let i = 0; i < cols.length; ++i) {
         let col = cols[i];
-        let amountOfItems = baseItemAmount + (i * 3); // Increment the amount for each column
+        let amountOfItems = baseItemAmount + (i * 3);
         let elms = '';
         let firstThreeElms = '';
 
@@ -37,49 +30,48 @@ function setInitialItems() {
             let item = '<div class="icon" data-item="' + icon + '"><img src="items/' + icon + '.png"></div>';
             elms += item;
 
-            if (x < 3) firstThreeElms += item; // Backup the first three items because the last three must be the same
+            if (x < 3) firstThreeElms += item;
         }
         col.innerHTML = elms + firstThreeElms;
     }
 }
 
-/**
- * Called when the start-button is pressed.
- *
- * @param elem The button itself
- */
 function spin(elem) {
+    if (isSpinning) return;
+    
+    if (credits < currentBet) {
+        alert('Insufficient credits! Please lower your bet.');
+        return;
+    }
+
+    isSpinning = true;
+    credits -= currentBet;
+    updateDisplay();
+
     let duration = BASE_SPINNING_DURATION + randomDuration();
 
-    for (let col of cols) { // set the animation duration for each column
+    for (let col of cols) {
         duration += COLUMN_SPINNING_DURATION + randomDuration();
         col.style.animationDuration = duration + "s";
     }
 
-    // disable the start-button
     elem.setAttribute('disabled', true);
-
-    // set the spinning class so the css animation starts to play
     document.getElementById('container').classList.add('spinning');
 
-    // set the result delayed
-    // this would be the right place to request the combination from the server
     window.setTimeout(setResult, BASE_SPINNING_DURATION * 1000 / 2);
 
     window.setTimeout(function () {
-        // after the spinning is done, remove the class and enable the button again
         document.getElementById('container').classList.remove('spinning');
         elem.removeAttribute('disabled');
+        isSpinning = false;
+        
+        // Check for wins
+        checkWin();
     }.bind(elem), duration * 1000);
 }
 
-/**
- * Sets the result items at the beginning and the end of the columns
- */
 function setResult() {
     for (let col of cols) {
-
-        // generate 3 random items
         let results = [
             getRandomIcon(),
             getRandomIcon(),
@@ -87,7 +79,6 @@ function setResult() {
         ];
 
         let icons = col.querySelectorAll('.icon img');
-        // replace the first and last three items of each column with the generated items
         for (let x = 0; x < 3; x++) {
             icons[x].setAttribute('src', 'items/' + results[x] + '.png');
             icons[(icons.length - 3) + x].setAttribute('src', 'items/' + results[x] + '.png');
@@ -95,13 +86,101 @@ function setResult() {
     }
 }
 
+function checkWin() {
+    // Get the middle row icons from each column
+    let results = [];
+    for (let col of cols) {
+        let icons = col.querySelectorAll('.icon');
+        let middleIcon = icons[1]; // Middle position
+        if (middleIcon) {
+            results.push(middleIcon.getAttribute('data-item'));
+        }
+    }
+
+    // Check for matching symbols
+    let winAmount = 0;
+    let matches = {};
+    
+    results.forEach(icon => {
+        matches[icon] = (matches[icon] || 0) + 1;
+    });
+
+    // Calculate winnings based on matches
+    for (let icon in matches) {
+        let count = matches[icon];
+        if (count >= 3) {
+            if (icon === 'lucky_seven' || icon === 'big_win') {
+                winAmount += currentBet * count * 3; // Higher multiplier for special symbols
+            } else {
+                winAmount += currentBet * count * 2;
+            }
+        }
+    }
+
+    if (winAmount > 0) {
+        credits += winAmount;
+        updateDisplay();
+        showWin(winAmount);
+        
+        // Celebration effect
+        document.getElementById('container').style.animation = 'celebration 0.5s ease';
+        setTimeout(() => {
+            document.getElementById('container').style.animation = '';
+        }, 500);
+    } else {
+        document.getElementById('win-amount').textContent = '0';
+    }
+}
+
+function showWin(amount) {
+    const winDisplay = document.getElementById('win-amount');
+    winDisplay.textContent = amount;
+    winDisplay.parentElement.style.animation = 'winPulse 0.5s ease';
+    
+    setTimeout(() => {
+        winDisplay.parentElement.style.animation = '';
+    }, 500);
+}
+
+function updateDisplay() {
+    document.getElementById('credits').textContent = credits;
+    document.getElementById('bet-amount').textContent = currentBet;
+}
+
+function increaseBet() {
+    if (currentBet < credits && currentBet < 100) {
+        currentBet += 10;
+        updateDisplay();
+    }
+}
+
+function decreaseBet() {
+    if (currentBet > 10) {
+        currentBet -= 10;
+        updateDisplay();
+    }
+}
+
 function getRandomIcon() {
     return ICONS[Math.floor(Math.random() * ICONS.length)];
 }
 
-/**
- * @returns {number} 0.00 to 0.09 inclusive
- */
 function randomDuration() {
     return Math.floor(Math.random() * 10) / 100;
 }
+
+// Add CSS animations dynamically
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes celebration {
+        0%, 100% { transform: scale(1); }
+        25% { transform: scale(1.02) rotate(1deg); }
+        75% { transform: scale(1.02) rotate(-1deg); }
+    }
+    
+    @keyframes winPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+`;
+document.head.appendChild(style);

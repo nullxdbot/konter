@@ -2,40 +2,77 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Sloty</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Lucky Sloty - Spin & Win!</title>
     <link rel="stylesheet" href="./style.css">
     <script src="./script.js" defer></script>
 </head>
 <body>
 
-<div id="container">
-    <div class="window-border">
-        <div class="window">
-            <div class="outer-spacer"></div>
-            <div class="outer-col">
-                <div class="col"></div>
+<div class="background-effect"></div>
+
+<div id="game-container">
+    <header class="game-header">
+        <h1 class="game-title">🎰 LUCKY SLOTY</h1>
+        <div class="credits-display">
+            <span class="credits-label">Credits:</span>
+            <span class="credits-amount" id="credits">1000</span>
+        </div>
+    </header>
+
+    <div id="container">
+        <div class="machine-top"></div>
+        
+        <div class="window-border">
+            <div class="window">
+                <div class="outer-spacer"></div>
+                <div class="outer-col">
+                    <div class="col"></div>
+                </div>
+                <div class="outer-spacer"></div>
+                <div class="outer-col">
+                    <div class="col"></div>
+                </div>
+                <div class="outer-spacer"></div>
+                <div class="outer-col">
+                    <div class="col"></div>
+                </div>
+                <div class="outer-spacer"></div>
+                <div class="outer-col">
+                    <div class="col"></div>
+                </div>
+                <div class="outer-spacer"></div>
+                <div class="outer-col">
+                    <div class="col"></div>
+                </div>
+                <div class="outer-spacer"></div>
             </div>
-            <div class="outer-spacer"></div>
-            <div class="outer-col">
-                <div class="col"></div>
+        </div>
+
+        <div class="machine-bottom">
+            <div class="bet-controls">
+                <button class="bet-button" onclick="decreaseBet()">-</button>
+                <div class="bet-display">
+                    <span class="bet-label">BET:</span>
+                    <span class="bet-amount" id="bet-amount">10</span>
+                </div>
+                <button class="bet-button" onclick="increaseBet()">+</button>
             </div>
-            <div class="outer-spacer"></div>
-            <div class="outer-col">
-                <div class="col"></div>
+            
+            <button onclick="spin(this)" class="start-button" id="spin-btn">
+                <span class="button-text">SPIN</span>
+                <span class="button-glow"></span>
+            </button>
+
+            <div class="win-display" id="win-display">
+                <span class="win-text">WIN: <span id="win-amount">0</span></span>
             </div>
-            <div class="outer-spacer"></div>
-            <div class="outer-col">
-                <div class="col"></div>
-            </div>
-            <div class="outer-spacer"></div>
-            <div class="outer-col">
-                <div class="col"></div>
-            </div>
-            <div class="outer-spacer"></div>
         </div>
     </div>
 
-    <input type="button" onclick="spin(this)" class="start-button" value="Spin"/>
+    <footer class="game-footer">
+        <div class="info-text">Press SPIN to play • Good Luck!</div>
+    </footer>
 </div>
 
 </body>
